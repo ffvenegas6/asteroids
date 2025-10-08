@@ -37,11 +37,13 @@ def main():
         screen.fill(color="black")
         # Draw the player
         player.draw(screen)
+        # Update player
+        player.update(dt)
         # Refresh the display
         pygame.display.flip()
 
         # Cap the frame rate
-        dt = clock.tick(60) / 1000  # Delta time in seconds.
+        dt = clock.tick(60) / 1000 # Delta time in seconds.
 
 if __name__ == "__main__":
     main()
