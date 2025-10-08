@@ -23,6 +23,11 @@ def main():
     # New screen
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # Groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
+
     # Create a player instance
     x = SCREEN_WIDTH / 2
     y = SCREEN_HEIGHT / 2
@@ -35,10 +40,14 @@ def main():
                 return
         # Black screen
         screen.fill(color="black")
-        # Draw the player
-        player.draw(screen)
-        # Update player
-        player.update(dt)
+        
+        # Update updatables
+        updatable.update(dt)
+
+        # Draw drawable
+        for obj in drawable:
+            obj.draw(screen)
+
         # Refresh the display
         pygame.display.flip()
 
