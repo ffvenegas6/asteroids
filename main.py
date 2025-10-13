@@ -60,6 +60,11 @@ def main():
                 print("Game over!")
                 sys.exit()
 
+            for shot in shots:
+                if shot.check_collision(asteroid):
+                    shot.kill()
+                    asteroid.kill()
+
         # Draw drawable
         for obj in drawable:
             obj.draw(screen)
