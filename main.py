@@ -1,4 +1,5 @@
 import pygame
+import sys
 from constants import (
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
@@ -49,6 +50,12 @@ def main():
         
         # Update updatables
         updatable.update(dt)
+
+        # Check collisions
+        for asteroid in asteroids:
+            if player.check_collision(asteroid):
+                print("Game over!")
+                sys.exit()
 
         # Draw drawable
         for obj in drawable:
